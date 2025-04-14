@@ -3,6 +3,8 @@
 
 # LLM Assistance Methodology
 
+Using LLMs can help a developer (with proper usage) to achieve things they couldn't individually and much faster. 
+
 This page documents how I leveraged Large Language Models (LLMs) in my hardware design process, with a particular focus on "vibe coding" and SW/HW co-design paradigms.
 
 ## Vibe Coding in Hardware Design
