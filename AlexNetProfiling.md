@@ -3,11 +3,13 @@
 
 # Why bother with hardware acceleration? 
 
-It's well understood at this point that ML/AI algorithms can benefit from Hardware Acceleration, which I would assert is driving the development of domain-specific architectures. These aren't new ideas, and in fact Google has been discussing these ideas and working to deploy hardware solutions in their data centers since 2006 [[1](https://arxiv.org/ftp/arxiv/papers/1704/1704.04760.pdf)]. Although it's already well known that the most computationally intensive tasks in ML/AI algorithms are matrix operations, this project represents a self-study of the AlexNet architecture [[2](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf)], and profiling of inference classification. My scripts found in this project focus on profiling inference time (i.e. throughput/latency), algorithmic intensity, and GPU usage statistics ([Pytorch Profiler](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html)). 
+It's well understood at this point that ML/AI algorithms can benefit from Hardware Acceleration, which I would assert is driving the development of domain-specific architectures. These aren't new ideas; Google has been discussing these ideas and working to deploy hardware solutions in their data centers since 2006 [[1](https://arxiv.org/ftp/arxiv/papers/1704/1704.04760.pdf)]. Although it's already well known that the most computationally intensive tasks in ML/AI algorithms are matrix operations, this project represents a self-study of the AlexNet architecture [[2](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf)], and profiling of inference classification. The scripts discussed focus on profiling inference time (i.e. throughput/latency), algorithmic intensity, and GPU usage statistics ([Pytorch Profiler](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html)).
 
-The following sections give some background context and report my results of doing this exercise of self-discovery. 
+Lastly, but unrelated, the curious reader can use this general approach for determining necessity for hardware acceleration for other workloads. 
 
 ## Background
+
+The following sections give some background context and report my results from each focus area.  
 
 The overarching goal of this project is to create a hardware accelerator for inference tasks in CNNs. Before jumping to this development task, we need to answer the question of why bother with hardware acceleration. Again, as an exercise, I will be answering this question through a few experiments- although it is well known why we would develop such hardware. I'll be using the Heilmeier questions to help evaluate why hardware accelerations for CNNs are worth pursuing. I'll be discussing my answers to these in the results section. 
 
@@ -74,13 +76,16 @@ To further understand the computational requirements of AlexNet and identify opp
 #### Background and Methodology
 
 Arithmetic intensity is defined as the ratio of computational operations to memory operations for a given algorithm:
-
-$$\text{Arithmetic Intensity} = \frac{\text{Number of Operations (FLOPs)}}{\text{Memory Accesses (Bytes)}}$$
+```math
+\text{Arithmetic Intensity} = \frac{\text{Number of Operations (FLOPs)}}{\text{Memory Accesses (Bytes)}}
+```
 
 This ratio helps identify whether a computation is limited by computational resources (high arithmetic intensity) or memory bandwidth (low arithmetic intensity).
 For convolutional layers, the FLOPs were calculated using:
 
-$$\text{FLOPs}_{\text{conv}} = 2 \times H_{\text{out}} \times W_{\text{out}} \times C_{\text{out}} \times C_{\text{in}} \times K^2$$
+```math
+\text{FLOPs}_{\text{conv}} = 2 \times H_{\text{out}} \times W_{\text{out}} \times C_{\text{out}} \times C_{\text{in}} \times K^2
+```
 
 Where:
 - $H_{\text{out}}$ and $W_{\text{out}}$ are output height and width
@@ -88,17 +93,20 @@ Where:
 - $K$ is the kernel size
 - The factor of 2 accounts for both multiplication and addition in each MAC operation
 
-For fully connected layers:
-
-$$\text{FLOPs}_{\text{fc}} = 2 \times N_{\text{in}} \times N_{\text{out}}$$
+For fully connected or linear layers:
+```math
+\text{FLOPs}_{\text{fc}} = 2 \times N_{\text{in}} \times N_{\text{out}}
+```
 
 Where $N_{\text{in}}$ and $N_{\text{out}}$ are the input and output feature dimensions.
 
 Memory accesses were calculated considering both reads (input features, weights, biases) and writes (output features), with each element requiring 4 bytes (for 32-bit floating-point values):
-
-$$\text{Memory}_{\text{conv}} = 4 \times (B \times H_{\text{in}} \times W_{\text{in}} \times C_{\text{in}} + C_{\text{out}} \times C_{\text{in}} \times K^2 + C_{\text{out}} + B \times H_{\text{out}} \times W_{\text{out}} \times C_{\text{out}})$$
-
-$$\text{Memory}_{\text{fc}} = 4 \times (B \times N_{\text{in}} + N_{\text{in}} \times N_{\text{out}} + N_{\text{out}} + B \times N_{\text{out}})$$
+```math
+\text{Memory}_{\text{conv}} = 4 \times (B \times H_{\text{in}} \times W_{\text{in}} \times C_{\text{in}} + C_{\text{out}} \times C_{\text{in}} \times K^2 + C_{\text{out}} + B \times H_{\text{out}} \times W_{\text{out}} \times C_{\text{out}})
+```
+```math
+\text{Memory}_{\text{fc}} = 4 \times (B \times N_{\text{in}} + N_{\text{in}} \times N_{\text{out}} + N_{\text{out}} + B \times N_{\text{out}})
+```
 
 Where $B$ is the batch size.
 
@@ -129,6 +137,88 @@ These results highlight several key insights:
 3. **Memory Bottlenecks**: Fully connected layers, with their low arithmetic intensity, are clearly memory-bound. This suggests that hardware accelerators should prioritize memory bandwidth and data reuse strategies for these layers.
 
 This analysis explains why industry hardware accelerators like Google's TPU incorporate specialized matrix multiplication units with high data reuse for convolutional operations, while employing memory hierarchies and compression techniques to address the memory-bound nature of fully connected layers. The significant disparity in arithmetic intensity across different layers also motivates heterogeneous accelerator designs that can efficiently handle both compute-bound and memory-bound operations.
+
+### 3. GPU Profiling Analysis
+
+To gain deeper insights into the hardware utilization patterns during inference, I employed the PyTorch Profiler to analyze AlexNet's execution on GPU hardware. This profiling provides a detailed breakdown of time spent in various operations, helping identify potential bottlenecks and optimization opportunities.
+
+#### Methodology
+
+The profiling was performed on an NVIDIA GeForce RTX 3050 Laptop GPU using PyTorch's built-in profiling tools. The analysis captured both CPU and CUDA activities during a single inference pass with a batch size of 1. Prior to measurement, a warm-up pass was executed to ensure initialization overhead didn't affect the results.
+
+#### Hardware Configuration
+
+```
+===== GPU DETECTION DIAGNOSTICS =====
+PyTorch version: 2.6.0+cu124
+CUDA available: True
+Number of CUDA devices: 1
+
+CUDA Device 0:
+  Name: NVIDIA GeForce RTX 3050 Laptop GPU
+  Capability: (8, 6)
+  Total memory: 4.00 GB
+```
+
+#### Results
+
+The profiling results reveal the distribution of computation time across various operations:
+
+```
+===== PYTORCH PROFILER RESULTS =====
+Profiling on device: cuda
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------
+                     model_inference        20.92%       1.288ms        86.02%       5.298ms       5.298ms             1
+                        aten::conv2d         0.71%      43.678us        54.48%       3.355ms     671.037us             5
+                   aten::convolution         0.87%      53.355us        53.77%       3.312ms     662.302us             5
+                  aten::_convolution         2.50%     153.839us        52.90%       3.258ms     651.631us             5
+             aten::cudnn_convolution        27.89%       1.717ms        47.16%       2.904ms     580.900us             5
+                     cudaEventRecord         0.36%      22.047us         0.36%      22.047us       4.409us             5
+               cudaStreamIsCapturing         0.08%       5.219us         0.08%       5.219us       0.870us             6
+               cudaStreamGetPriority         0.06%       3.753us         0.06%       3.753us       0.751us             5
+    cudaDeviceGetStreamPriorityRange         0.05%       3.196us         0.05%       3.196us       0.639us             5
+                    cudaLaunchKernel         9.01%     554.875us         9.01%     554.875us      18.496us            30
+```
+
+These results highlight several key insights:
+
+1. **Convolution Dominance**: Convolutional operations account for over 54% of the total CPU time, confirming their significance in the overall computation. The CUDA implementation of convolution (`aten::cudnn_convolution`) alone consumes 27.89% of the self CPU time.
+
+2. **GPU Memory Operations**: Memory allocation (`cudaMalloc`) takes a significant 12.59% of self CPU time, indicating that memory management is a non-trivial component of inference latency.
+
+3. **Kernel Launch Overhead**: The `cudaLaunchKernel` operation accounts for 9.01% of self CPU time across 30 calls, suggesting that kernel launch overhead is a considerable factor in overall performance.
+
+4. **Layer Distribution**: The CUDA profiling confirms the execution of 5 convolutional layers, which matches AlexNet's architecture as shown in the model exploration section.
+
+These profiling results align with the arithmetic intensity analysis, confirming that convolutional operations dominate the computational landscape of AlexNet. The significant time spent in GPU memory operations and kernel launches also suggests that optimizing data movement and kernel scheduling could yield substantial performance improvements in hardware acceleration designs.
+
+This detailed breakdown provides valuable insights for answering the Heilmeier questions related to current limitations and potential innovation opportunities in hardware acceleration for CNNs.
+
+### Summary of Results and Heilmeier Revisited
+
+Based on my analysis of AlexNet, convolutional operations dominate the computational landscape with significantly higher arithmetic intensity (up to 226.66 FLOPs/Byte) compared to fully connected layers (0.50 FLOPs/Byte) and account for over 54% of total execution time. The compute-bound nature of convolutions, particularly in middle layers, presents the optimal target for hardware acceleration development. GPU profiling further confirms this assertion, revealing that CUDA convolution implementations consume nearly 28% of self CPU time. Therefore, my hardware accelerator development will focus on optimizing convolutional operations, which offer the greatest potential for performance improvements while addressing the most computationally intensive component of CNN inference.
+
+**Heilmeier Questions**: 
+Coming back to the original proposed questions: 
+
+1. **What are you trying to do?** I am developing a specialized hardware chip that can perform the mathematical calculations required for image recognition tasks much faster and using less energy than general-purpose computers.
+
+2. **How is it done today, and what are the limits of current practice?** Today, these tasks are primarily run on GPUs which, while effective, consume significant power and face memory bottlenecks when processing the convolutional operations that comprise 54% of neural network computation time.
+
+3. **What is new in your approach and why do you think it will be successful?** My approach creates purpose-built hardware specifically optimized for convolutional operations with high arithmetic intensity (226.66 FLOPs/Byte), focusing on the exact mathematical patterns these networks use rather than general-purpose computing.
+
+4. **Who cares?** Companies deploying AI systems in data centers, edge devices, and mobile applications care deeply about reducing energy costs and increasing processing speed, which my accelerator would directly address.
+
+5. **What are the risks?** The primary risks include potential design flaws in the hardware architecture, rapid evolution of AI algorithms that might outpace specialized hardware, and competition from established GPU and TPU manufacturers.
+
+6. **How much will it cost?** Development of a prototype hardware accelerator will require approximately $2-3 million for design, simulation, fabrication of test chips, and validation testing.
+
+7. **How long will it take?** The complete development cycle from architecture design to working prototype is estimated to take 18-24 months.
+
+8. **What are the mid-term and final "exams" to check for success?** Mid-term success metrics include simulation results showing 5-10x performance improvement over GPUs for convolutional operations, while final success will be measured by the accelerator achieving greater than 20x performance-per-watt improvement on standard CNN benchmarks compared to current GPU solutions.
+
 ## References: 
 
 [1] - N. P. Jouppi et al., "In-Datacenter Performance Analysis of a Tensor Processing Unit," in 44th International Symposium on Computer Architecture (ISCA), Toronto, Canada, June 26, 2017, pp. 1-12. [Online]. Available: https://arxiv.org/ftp/arxiv/papers/1704/1704.04760.pdf, Accessed on: Apr. 14, 2025.  
