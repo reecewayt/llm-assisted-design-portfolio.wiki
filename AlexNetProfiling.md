@@ -23,10 +23,9 @@ The overarching goal of this project is to create a hardware accelerator for inf
 7. How long will it take? 
 8. What are the mid-term and final “exams” to check for success? 
 
-I'll create a section for your report based on the benchmark results and follow your academic style. Here's the draft:
 
 ## Experimental Setup and Results
-**Note:** This section outlines performance characteristics of CNNs and establish a baseline for hardware acceleration development. I implemented 3 python scripts that capture various aspects and are discussed. My system consists of an Nvidia RTX 3050 GPU, which was used in all inference tasks. The interested reader can check this code out and run them locally, please see this [README](https://github.com/reecewayt/llm-assisted-design-portfolio/blob/main/cnn_benchmarks/README.md) for details.  
+**Note:** This section outlines the performance characteristics of CNNs and establishes a baseline for hardware acceleration development. I implemented 3 Python scripts that capture various aspects and are discussed. My system consists of an Nvidia RTX 3050 GPU, which was used in all inference tasks. The interested reader can check this code out and run them locally, please see this [README](https://github.com/reecewayt/llm-assisted-design-portfolio/blob/main/cnn_benchmarks/README.md) for details.  
 
 
 ### 1. Inference Performance Benchmarking
