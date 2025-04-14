@@ -2,6 +2,6 @@
 * [Home](Home)
 * [Projects](Projects)
   * [Spiking Neuron Array](SpikingNeuronArray)
-  * [AlexNet Profiling](AlexNetBenchmarking)
+  * [AlexNet Profiling](AlexNetProfiling)
 * [Process Documentation](Development-Process)
 * [LLM Methodology](LLM-Assistance-Methodology)
