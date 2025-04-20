@@ -204,19 +204,31 @@ Coming back to the original proposed questions:
 
 1. **What are you trying to do?** I am developing a specialized hardware chip that can perform the mathematical calculations required for image recognition tasks much faster and using less energy than general-purpose computers.
 
-2. **How is it done today, and what are the limits of current practice?** Today, these tasks are primarily run on GPUs which, while effective, consume significant power and face memory bottlenecks when processing the convolutional operations that comprise 54% of neural network computation time.
+2. **How is it done today, and what are the limits of current practice?** Today, these tasks are primarily run on GPUs, which, while effective, consume significant power and computation bottlenecks when processing the convolutional operations that comprise the majority of CNN computation time.
 
-3. **What is new in your approach and why do you think it will be successful?** My approach creates purpose-built hardware specifically optimized for convolutional operations with high arithmetic intensity (226.66 FLOPs/Byte), focusing on the exact mathematical patterns these networks use rather than general-purpose computing.
+3. **What is new in your approach, and why do you think it will be successful?** My approach will create optimized hardware for convolutional operations, focusing on the exact mathematical patterns these networks use rather than general-purpose computing.
 
 4. **Who cares?** Companies deploying AI systems in data centers, edge devices, and mobile applications care deeply about reducing energy costs and increasing processing speed, which my accelerator would directly address.
 
-5. **What are the risks?** The primary risks include potential design flaws in the hardware architecture, rapid evolution of AI algorithms that might outpace specialized hardware, and competition from established GPU and TPU manufacturers.
+5. **What are the risks?** The primary risks include: (1) Difficulty competing with highly optimized commercial GPUs that have undergone years of development specifically for AI workloads; (2) Architectural limitations when scaling from simple designs to a complete, functional accelerator; (3) Software compatibility challenges that could limit adoption even with better hardware performance; and (4) Finding the balance between specialization for convolutional operations and enough flexibility to support evolving neural network architectures. 
 
-6. **How much will it cost?** Development of a prototype hardware accelerator will require approximately $2-3 million for design, simulation, fabrication of test chips, and validation testing.
 
-7. **How long will it take?** The complete development cycle from architecture design to working prototype is estimated to take 18-24 months.
+6. **How much will it cost?** 
+ - $0 for design and simulation using Verilator
+ - $100-$300 FPGA board for prototyping and validation
+ - ~$300 for physical manufacturing from Tiny Tapeout 
 
-8. **What are the mid-term and final "exams" to check for success?** Mid-term success metrics include simulation results showing 5-10x performance improvement over GPUs for convolutional operations, while final success will be measured by the accelerator achieving greater than 20x performance-per-watt improvement on standard CNN benchmarks compared to current GPU solutions.
+7. **How long will it take?** Initial proof of concept will be completed in about 7 weeks. 
+ - Week 1-2: Architecture design and hardware specification- I'll be using existing literature and design for help with this.
+ - Week 3-5: HDL implementation of core convolution accelerator components - likely consisting of a systolic array of parallel processing elements, and a convolution to column transformation. 
+ - Week 6-7: Simulation, testing, and documentation of results.  
+<br>  
+**Note:** An additional 6-12 months would be needed if a full hardware implementation were pursued. 
+
+8. **What are the mid-term and final "exams" to check for success?** 
+- Short-term success metric: Valid design with working proof of concept
+- Mid-term success metric: Simulation results showing improvement of image recognition throughput over GPUs
+- Long-term success metric: Validation that the design can achieve better power performance over GPUs
 
 ## References: 
 
