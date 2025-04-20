@@ -202,7 +202,7 @@ Based on my analysis of AlexNet, convolutional operations dominate the computati
 **Heilmeier Questions**: 
 Coming back to the original proposed questions: 
 
-1. **What are you trying to do?** I am developing a specialized hardware chip that can perform the mathematical calculations required for image recognition tasks much faster and using less energy than general-purpose computers.
+1. **What are you trying to do?** I am developing a specialized hardware chip that can perform the mathematical calculations required for image recognition tasks much faster and using less energy than GPUs.
 
 2. **How is it done today, and what are the limits of current practice?** Today, these tasks are primarily run on GPUs, which, while effective, consume significant power and computation bottlenecks when processing the convolutional operations that comprise the majority of CNN computation time.
 
