@@ -20,20 +20,19 @@ Major hardware companies including NVIDIA, Intel, and emerging startups are expl
 
 ### Portfolio Implementation
 In this portfolio, I've employed vibe coding by:
-1. Providing conceptual descriptions of neuromorphic computing elements
-2. Communicating design intentions through natural language
-3. Iteratively refining designs through conversational feedback loops
+1. Being committed to using LLMs in all steps of my development, knowing very well the drawbacks of such an approach. 
+2. Engage in prompt engineering tactics 
+3. Exploring and understanding the design space of AI/ML Hardware before prompting LLMs to do the implementation
+4. Creating thoughtful plans and orchestration of the project while letting LLMs do the implementation 
+5. Iteratively refining designs through conversational feedback loops
 
 ## SW/HW Co-Design with LLMs
 
 ### Modern Co-Design Approaches
-Traditional hardware/software boundaries are increasingly blurred in modern system design. The SW/HW co-design paradigm recognizes that optimal system performance comes from considering hardware capabilities and software requirements simultaneously rather than sequentially.
+Traditional hardware/software boundaries are increasingly blurred in modern system design, and many experts believe that most benefits to performance and energy will be achieved by creating highly specialized hardware for specific tasks. Therefore, the lines continue to blur, and we will likely see more and more software algorithms being implemented in hardware. 
 
-### Industry Applications
-Companies like Tesla, Google (with their TPUs), and Apple (with their custom silicon) demonstrate the competitive advantage gained through tight SW/HW co-design. This approach enables:
-- Performance optimizations impossible with off-the-shelf components
-- Power efficiency improvements critical for edge applications
-- Specialized accelerators for domain-specific tasks
+### Where do LLMs come in? 
+
 
 ### Portfolio Exploration
 In this portfolio, I've explored SW/HW co-design through:
