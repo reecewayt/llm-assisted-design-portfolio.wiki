@@ -15,8 +15,8 @@ The main goal of this course was to develop a properly scaled--considering our 1
 
 ## Current Projects
 - [[SpikingNeuronArray]] - Implementation of a spiking neuron array in SystemVerilog, this coding challenge was inspired from "[Designing Silicon Brains using LLM: Leveraging ChatGPT for Automated Description of a Spiking Neuron Array](https://arxiv.org/abs/2402.10920)".
-- [[AlexNetProfiling]] - Benchmarks the AlexNet Architecture at real time inference tasks to determine possible software bottlenecks. As expect, the result of these tests painted a clear picture that the convolution operations were the most computationally intensive that could benefit from specialized hardware. 
-- [[CNN-Accelerator]] - TODO: 
+- [[AlexNetProfiling]] - Benchmarks the AlexNet Architecture at real-time inference tasks to determine possible software bottlenecks. As expect, the result of these tests painted a clear picture that the convolution operations were the most computationally intensive that could benefit from specialized hardware. 
+- [[CNN-Accelerator]] - TODO: Do process 
 
 ## Development Methodology
 - [[Development-Process]] - Overview of my design and implementation workflow
