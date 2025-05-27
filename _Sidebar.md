@@ -3,6 +3,6 @@
 * [Projects](Projects)
   * [Spiking Neuron Array](SpikingNeuronArray)
   * [AlexNet Profiling](AlexNetProfiling)
-  * [GEMM Project](GEMM Unit Project)
+  * [GEMM Project](GEMMProject)
 * [Process Documentation](Development-Process)
 * [LLM Methodology](LLM-Assistance-Methodology)
