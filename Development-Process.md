@@ -1,28 +1,20 @@
-**Note**: This page is currently under development, the below is boilerplate information generated from claude.ai
-
 # Development Process
 
 This page documents my workflow and methodology for tackling hardware design projects in this portfolio.
 
 ## General Workflow
-1. **Problem Analysis**: Understanding requirements and specifications
-2. **Initial Design**: Creating high-level architecture and block diagrams
-3. **LLM Consultation**: Using LLM to generate initial code and refine architecture
-4. **Implementation**: Writing SystemVerilog/Verilog code
-5. **Verification**: Creating and running tests
-6. **Iteration**: Refining based on test results
-7. **Documentation**: Recording process and results
+1. Leverage LLMs to generate toy examples and try out new ideas. Generally, this worked fine, but don't expect a finished project from this. 
+2. Identified (open source) tools for working with hardware design - see below
+3. Understand the problem and design requirements so I can better prompt LLMs
+   - Collect academic resources
+   - Find tutorials or example code
+4. Test designs using unittesting or an existing framework
+
 
 ## Tools Used
-- Verilator for simulation
-- VS Code for development
-- Git for version control
-- [Any LLM tools used]
+- Verilator for simple [neuron array](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki/SpikingNeuronArray) exercise
+- VS Code as primary text editor
+- [MyHDL](https://docs.myhdl.org/en/stable/index.html) (high-level HDL library) used primarily in designing my GEMM units. 
+- [GTKWave](https://gtkwave.sourceforge.net/) for waveform viewing and design debug
+- Claude.ai as my primary LLM. 
 
-## Spiking Neuron Array Development Timeline
-| Date | Development Stage | Activities | Challenges | Solutions |
-|------|------------------|------------|------------|-----------|
-| [Date] | Requirements Analysis | Researched spiking neuron models | Understanding biological vs. hardware implementation | [Your solution] |
-| [Date] | Initial Design | Created block diagram of neuron model | [Challenge faced] | [How you solved it] |
-| [Date] | Implementation | Coded neuron.sv | [Challenge] | [Solution] |
-| [Continue with your actual timeline] | | | | |
