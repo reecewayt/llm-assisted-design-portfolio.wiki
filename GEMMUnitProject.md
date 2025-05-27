@@ -1,39 +1,8 @@
-# cnn-accelerator
-This project is part of a coding challenge to create an acclerator for some AI/ML workload or algorithm. What I've designed here are two protoypes for a parallel processing array. One for 8-bit floating point, and one for 8-bit integer operations. Below is a introduction to the floating point format I used. If you want more context into the project please visit the accompanying [wiki](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki) I wrote. The work load I set to accelerate here are CNNs, but this project focuses solely on the processing array with the assumption that a img2column transformation is applied to an input feature map. See my notes below on this transformation.
+# GEMM Units
+This project is part of a coding challenge to create an accelerator for some AI/ML workload or algorithm. What I've designed here are two prototypes for a parallel processing array. One for 8-bit floating point, and one for 8-bit integer operations. Below is an introduction to the floating-point format I used. The workload I set to accelerate here is CNNs, but this project focuses solely on the processing array with the assumption that an img2column transformation is applied to an input feature map. See my notes below on this transformation.
 
-The modules in this project require python to run so I've included a `requirements.txt` file for quick setup. See the instructions below.
+Please see git submodule for code and documentation on running tests -> [here](https://github.com/reecewayt/cnn-accelerator)
 
-### Install required packages
-
-```bash
-python -m venv venv
-
-source venv/bin/activate
-
-# Install packages from requirements.txt
-pip install -r requirements.txt
-```
-
-
-### Project Structure
-
-```bash
-cnn-accelerator/
-├── src/
-│   ├── hdl/                  # MyHDL source code
-│   │   └── components/       # Design code
-│   └── utils/                # Helper functions
-├── gen/                      # Generated Verilog/VHDL files
-│   └── verilog/              # Generated Verilog output
-├── tests/                    # Test files
-│   ├── unit/                 # Unit tests for individual components
-│   └── integration/          # Full system tests
-├── docs/                     # Documentation
-├── scripts/                  # Build scripts, automation
-├── venv/                     # Virtual environment (gitignored)
-├── requirements.txt          # Dependencies
-└── README.md                 # Project documentation
-```
 
 ## Mathematical Background
 
