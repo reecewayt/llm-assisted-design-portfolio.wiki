@@ -32,13 +32,7 @@ In this portfolio, I've employed vibe coding by:
 Traditional hardware/software boundaries are increasingly blurred in modern system design, and many experts believe that most benefits to performance and energy will be achieved by creating highly specialized hardware for specific tasks. Therefore, the lines continue to blur, and we will likely see more and more software algorithms being implemented in hardware. 
 
 ### Where do LLMs come in? 
-
-
-### Portfolio Exploration
-In this portfolio, I've explored SW/HW co-design through:
-1. Designing hardware with software interfaces in mind (SPI communication layer)
-2. Developing testbenches that simulate real-world software interaction
-3. Considering how neuromorphic hardware could interface with ML frameworks
+LLMs can be used to generate code and act as an agents to help in developing projects. Hence, I used Claud.ai during all aspects of the development of this portfolio.  
 
 ## LLM-Assisted Design Methodology
 
@@ -47,33 +41,17 @@ My approach to using LLMs for hardware design involves crafting prompts that:
 - Provide system-level context before implementation details
 - Use domain-specific terminology to guide the model
 - Include constraints and requirements as explicit parameters
-- Build upon previous interactions to maintain design consistency
+- Utilized GitHub integration to improve model context
 
 ### Generative Hardware Design
 LLMs have transformed my design process by:
 - Generating initial SystemVerilog templates based on behavioral descriptions
 - Proposing alternative implementations with different trade-offs
 - Completing boilerplate code while I focus on critical design decisions
-- Creating comprehensive test scenarios I might have overlooked
+- Creating comprehensive test scenarios, I might have overlooked
 
 ### Results and Impact
-
-#### Development Efficiency
-- Reduced development time for the Spiking Neuron Array by approximately 40% compared to traditional methods
-- Decreased iteration cycles through more comprehensive initial designs
-- Minimized debugging time through generated test vectors and assertions
-
-#### Quality Improvements
-- More comprehensive test coverage through LLM-generated edge cases
-- Enhanced documentation through automatic comment generation
-- Increased design robustness through exploration of failure modes
-
-#### Knowledge Integration
-- Successfully incorporated best practices from multiple design domains
-- Leveraged the model's understanding of both biological neuron models and digital hardware implementation
-
-## Example Workflows
-
-### Neuron Model Implementation
-
-**Initial Vibe Prompt:**
+While working on this project and utilizing LLMs I've come to the following conclusions: 
+1. LLMs increase development speed during early designs 
+2. As complexity increases, LLMs generally struggle and tend to generate more buggy code
+3. Prompt engineering greatly increases your chances of getting a usable response. 
