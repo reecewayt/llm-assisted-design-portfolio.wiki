@@ -5,21 +5,28 @@ Welcome to my documentation wiki for exploring LLM-assisted hardware design. Thi
 > <u>Disclaimer</u>: This project extensively leverages LLM assistance for code generation, design exploration, and documentation.
 
 ### 🎯Core Project: Parallel Matrix Processing Array
+My design process began with identifying performance bottlenecks in CNN workloads through benchmarking of the AlexNet architecture. As expected, matrix multiplication operations emerged as the primary computational constraint. This led to my core design goal: accelerate matrix operations in hardware to outperform software-based implementations.
+ [TODO: Add performance comparison - e.g., "achieving 15x speedup over NumPy baseline"].
 
+To address this challenge, I developed an architecture for matrix operations: 
 > **Parallel Matrix Processing Array**: A broadcast-based architecture where input vectors are distributed simultaneously to all processing elements. Each PE independently computes one element of the result matrix using dedicated MAC units. This design prioritizes simplicity and predictable timing over the data reuse advantages of systolic arrays.
 
-My main design goal was to accelerate the matrix multiplication operations found ubiquitously in CNNs and virtually all AI/ML workloads. As described above, I chose a design that would be simple but also hopefully scalable. Please see my full notes on this design in the link below or under the subpages
+#### Key Achievements: 
+✅ Two synthesized implementations: 8-bit E4M3 floating-point (2×2) and 8-bit integer (3×3)  
+✅ Complete ASIC flow from RTL to GDSII using OpenLane 2 (for both designs)  
+✅ Custom testing framework with assertion-based verification and waveform generation  
+✅ Performance validation against software baselines  
 
-## Course Information
+🔗[View full implementation details -->](https://github.com/reecewayt/cnn-accelerator). 
+
+## Course Context
 - **Course**: ECE 510: Hardware for AI/ML
 - **Institution**:Portland State University
 - **Term**: Spring 2025
-- **Course Description (From Syllabus)**: "Hardware (HW) is the foundation upon which artificial intelligence (AI) and machine learning (ML) systems are built. It provides the necessary computational power, efficiency, and flexibility to drive innovation in these emerging fields. By using HW/SW co-design, students will learn how to use, design, simulate, optimize, and evaluate specialized HW, such as GPUs, TPUs, FPGAs, and neuromorphic chips, for modern AI/ML algorithms. The intersection of HW and AI/ML is a rapidly growing field with significant career opportunities for computer engineers."
-
-## Project Overview
-The main goal of this course was to develop a properly scaled--considering our 10-week deadline-- hardware accelerator for an AI/ML workload or algorithm. My main project was a GEMM unit for a CNN Accelerator, which you will find [here](https://github.com/reecewayt/cnn-accelerator). Below you will find other mini projects related to this course. 
+> **Course Description (From Syllabus)**: "Hardware (HW) is the foundation upon which artificial intelligence (AI) and machine learning (ML) systems are built. It provides the necessary computational power, efficiency, and flexibility to drive innovation in these emerging fields. By using HW/SW co-design, students will learn how to use, design, simulate, optimize, and evaluate specialized HW, such as GPUs, TPUs, FPGAs, and neuromorphic chips, for modern AI/ML algorithms. The intersection of HW and AI/ML is a rapidly growing field with significant career opportunities for computer engineers."
 
 ## Current Projects
+A list of all projects done during this 10 week course: 
 - [[SpikingNeuronArray]] - Implementation of a spiking neuron array in SystemVerilog, this coding challenge was inspired from "[Designing Silicon Brains using LLM: Leveraging ChatGPT for Automated Description of a Spiking Neuron Array](https://arxiv.org/abs/2402.10920)".
 - [[AlexNetProfiling]] - Benchmarks the AlexNet Architecture at real-time inference tasks to determine possible software bottlenecks. As expect, the result of these tests painted a clear picture that the convolution operations were the most computationally intensive that could benefit from specialized hardware. 
 - [[CNN-Accelerator]] - Main project of the course- a broadcast-based parallel processing array.  
