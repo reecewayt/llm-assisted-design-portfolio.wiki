@@ -17,7 +17,7 @@ To address this challenge, I developed an architecture for matrix operations:
 ✅ Custom testing framework with assertion-based verification and waveform generation  
 ✅ Performance validation against software baselines  
 
-🔗[View full implementation details -->](https://github.com/reecewayt/cnn-accelerator). 
+🔗[View full implementation details -->](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki/GEMMUnitProject). 
 
 ## Course Context
 - **Course**: ECE 510: Hardware for AI/ML
