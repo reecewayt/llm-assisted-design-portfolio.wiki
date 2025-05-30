@@ -10,7 +10,7 @@ This page documents how I leveraged Large Language Models (LLMs) in my hardware 
 ## Vibe Coding in Hardware Design
 
 ### What is Vibe Coding?
-Vibe coding represents a paradigm shift in how we approach hardware design. Rather than beginning with rigid specifications and formal descriptions, vibe coding embraces a more intuitive, collaborative approach where designers communicate high-level concepts, design intentions, and functional "vibes" to AI systems. These systems then translate these intentions into implementable hardware descriptions.
+Vibe coding represents a paradigm shift in how we approach coding. Vibe coding embraces a collaborative approach where designers communicate high-level concepts, design intentions, and functional "vibes" to AI systems. These systems then translate these intentions into implementation. LLMs were used extensively in this project to implement hardware descriptions in SystemVerilog and MyHDL. 
 
 ### Industry Adoption
 Major hardware companies including NVIDIA, Intel, and emerging startups are exploring vibe coding methodologies to accelerate hardware development cycles. This approach has shown particular promise in areas where:
