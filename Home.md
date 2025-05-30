@@ -30,6 +30,7 @@ A list of all projects done during this 10 week course:
 - [[SpikingNeuronArray]] - Implementation of a spiking neuron array in SystemVerilog, this coding challenge was inspired from "[Designing Silicon Brains using LLM: Leveraging ChatGPT for Automated Description of a Spiking Neuron Array](https://arxiv.org/abs/2402.10920)".
 - [[AlexNetProfiling]] - Benchmarks the AlexNet Architecture at real-time inference tasks to determine possible software bottlenecks. As expect, the result of these tests painted a clear picture that the convolution operations were the most computationally intensive that could benefit from specialized hardware. 
 - [[CNN-Accelerator]] - Main project of the course- a broadcast-based parallel processing array.  
+- [[E4M3Background]] - Explains E4M3 floating point format from Nvidia, and describes how to implement an adder and multiplier in hardware.
 
 ## Development Methodology
 - [[Development-Process]] - Overview of my design and implementation workflow
