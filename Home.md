@@ -11,6 +11,12 @@ My design process began with identifying performance bottlenecks in CNN workload
 To address this challenge, I developed an architecture for matrix operations: 
 > **Parallel Matrix Processing Array**: A broadcast-based architecture where input vectors are distributed simultaneously to all processing elements. Each PE independently computes one element of the result matrix using dedicated MAC units. This design prioritizes simplicity and predictable timing over the data reuse advantages of systolic arrays.
 
+<p align="center">
+    <img src="https://raw.githubusercontent.com/reecewayt/cnn-accelerator/main/docs/images/gemm_unit_diagram.png" 
+         width="60%" 
+         alt="Description">
+</p>
+
 #### Key Achievements: 
 ✅ Two synthesized implementations: 8-bit E4M3 floating-point (2×2) and 8-bit integer (3×3)  
 ✅ Complete ASIC flow from RTL to GDSII using OpenLane 2 (for both designs)  
