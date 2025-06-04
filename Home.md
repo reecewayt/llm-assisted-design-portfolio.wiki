@@ -13,7 +13,7 @@ To address this challenge, I developed an architecture for matrix operations:
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/reecewayt/cnn-accelerator/main/docs/images/gemm_unit_diagram.png" 
-         width="60%" 
+         width="70%" 
          alt="Description">
 </p>
 
