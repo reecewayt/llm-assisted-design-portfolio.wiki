@@ -20,7 +20,7 @@ To address this challenge, I developed an architecture for matrix operations:
 ✅ Two synthesized implementations: 8-bit E4M3 floating-point (2×2) and 8-bit integer (3×3)  
 ✅ Complete ASIC flow from RTL to GDSII using OpenLane 2 (for both designs)  
 ✅ Custom testing framework with assertion-based verification and waveform generation  
-⭐ Performed validation against software baselines, achieving a 3.2x speedup over software.  
+⭐ Performed validation against software baselines, achieving a 3.2x speedup over software  
 
 🔗[View summary of results here -->](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki/GEMMUnitProject). 
 
