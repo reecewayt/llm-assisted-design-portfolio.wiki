@@ -65,9 +65,6 @@ The floating point array achieves 104 M FLOPS, which only beats the least optimi
 > Note: The theoretical throughput of 648 Mega OPs would be highly dependent on optimized data paths and dedicated on-chip storage for the final design. During my short 10 weeks, I didn't have time to design the entire chiplet, so these number are preliminary results, provided as proof of concept. 
 
 ## Future Work
-Based on your project wiki and the attached SPOTS paper, here's a future work section for your CNN accelerator:
-
-## Future Work
 
 The current GEMM processing array represents the computational core of a full CNN accelerator system, but several critical components must be developed to create a complete device. **Data Path Architecture**: A complete implementation would require an integrated memory hierarchy with dedicated on-chip SRAM for weight storage (similar to SPOTS's 1MB filter SRAM) and feature map buffering. The system should include a hardware-based Im2Col transformation unit that streams input feature maps and generates patches on-the-fly, eliminating the redundant memory accesses inherent in software-based approaches. 
 
