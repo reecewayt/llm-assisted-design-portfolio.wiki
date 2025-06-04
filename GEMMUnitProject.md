@@ -20,8 +20,8 @@ Power per MHz | 20 µW/MHz | 38 µW/MHz | 1.9x
 
 Computational Throughput Analysis:
 Based on simulated timing results, the integer design completes operations in 1 cycle while the floating-point design requires 9 cycles on average. For comparison purposes, both throughput calculations assume a 3×3 processing array configuration:
-- Integer Array: 648 Mega OPs (72 MHz × 1 op/cycle × 9 PEs)
-- Floating-Point Array</strong>: 104 Mega FLOPs (104 MHz ÷ 9 cycles/op × 9 PEs)
+- 🟢 Integer Array: 648 Mega OPs (72 MHz × 1 op/cycle × 9 PEs)
+- 🔴 Floating-Point Array</strong>: 104 Mega FLOPs (104 MHz ÷ 9 cycles/op × 9 PEs)
 >Note: The actual floating-point implementation used a 2×2 array, but throughput is normalized to a 3×3 configuration for direct comparison with the integer design.  
   
 The results indicate that while the floating-point design offers higher precision for AI/ML workloads, it comes with substantial overhead in power consumption (2.7×) and computational latency (9× cycles per operation), making the integer design more suitable for power-constrained applications where 8-bit precision is sufficient.
@@ -57,7 +57,10 @@ NumPy pre-allocated | 181.2 | 205.2 | 0.317x
 > Note: Manual loop unrolling provides a 2× improvement over basic Python loops, while leveraging optimized libraries (NumPy) yields an additional 4× improvement, demonstrating the value of both algorithmic and implementation optimization.
 
 ### Hardware vs Software Comparison
-The integer processing array achieves 648 MOPS, representing a 3.2× speedup over the best software implementation (NumPy pre-allocated at 205.2 MOPS). ⭐<u>This demonstrates that the hardware design successfully meets its performance objectives</u>. 
+The integer processing array achieves 648 M OPS, representing a 3.2× speedup over the best software implementation (NumPy pre-allocated at 205.2 MOPS). ⭐This demonstrates that the integer hardware design successfully meets its performance objectives.  
+
+The floating point array achieves 104 M FLOPS, which only beats the least optimized software implementations. This clearly shows the limitation of doing floating point in hardware. I knew shortly after synthesis that this would be the case and is why I developed an integer based implementation as well. 
+
 
 > Note: The theoretical throughput of 648 Mega OPs would be highly dependent on optimized data paths and dedicated on-chip storage for the final design. During my short 10 weeks, I didn't have time to design the entire chiplet, so these number are preliminary results, provided as proof of concept. 
 
