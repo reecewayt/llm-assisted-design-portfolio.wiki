@@ -27,7 +27,7 @@ Based on simulated timing results, the integer design completes operations in 1 
 The results indicate that while the floating-point design offers higher precision for AI/ML workloads, it comes with substantial overhead in power consumption (2.7×) and computational latency (9× cycles per operation), making the integer design more suitable for power-constrained applications where 8-bit precision is sufficient.
 
 ## Comparison Against Software Implementation
-⭐ <u>Main Design Object</u>: My main goal for this project was to develop a hardware device that has the potential to beat software. To test this I developed a Python benchmarking script that evaluates multiple CPU-based matrix multiplication approaches against the hardware target of 648 MOPS. The benchmark focuses specifically on 3×3 matrix operations to match the hardware processing array dimensions and uses the same operation count methodology (54 operations per 3×3 matrix multiplication).   
+⭐ <u>Main Design Object</u>: My main goal for this project was to develop a hardware device that has the potential to beat software. To test this I developed a Python benchmarking script that evaluates multiple CPU-based matrix multiplication approaches against the hardware target of 648 MOPS. The benchmark focuses specifically on 3×3 matrix operations to match the hardware processing array dimensions.
   
 🔗[Benchmark source code](https://github.com/reecewayt/llm-assisted-design-portfolio/blob/main/scripts/cpu_matrix_multiplication_benchmarks.py)
 
