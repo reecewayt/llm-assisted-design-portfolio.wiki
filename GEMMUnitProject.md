@@ -20,11 +20,44 @@ Power per MHz | 20 µW/MHz | 38 µW/MHz | 1.9x
 
 Computational Throughput Analysis:
 Based on simulated timing results, the integer design completes operations in 1 cycle while the floating-point design requires 9 cycles on average. For comparison purposes, both throughput calculations assume a 3×3 processing array configuration:
-- Integer Array: 648 million operations/second (72 MHz × 1 op/cycle × 9 PEs)
-- Floating-Point Array</strong>: 104 MFLOP/s (104 MHz ÷ 9 cycles/op × 9 PEs)
+- Integer Array: 648 Mega OPs (72 MHz × 1 op/cycle × 9 PEs)
+- Floating-Point Array</strong>: 104 Mega FLOPs (104 MHz ÷ 9 cycles/op × 9 PEs)
 >Note: The actual floating-point implementation used a 2×2 array, but throughput is normalized to a 3×3 configuration for direct comparison with the integer design.  
   
 The results indicate that while the floating-point design offers higher precision for AI/ML workloads, it comes with substantial overhead in power consumption (2.7×) and computational latency (9× cycles per operation), making the integer design more suitable for power-constrained applications where 8-bit precision is sufficient.
 
+## Comparison Against Software Implementation
+⭐ <u>Main Design Object</u>: My main goal for this project was to develop a hardware device that has the potential to beat software. To test this I developed a Python benchmarking script that evaluates multiple CPU-based matrix multiplication approaches against the hardware target of 648 MOPS. The benchmark focuses specifically on 3×3 matrix operations to match the hardware processing array dimensions and uses the same operation count methodology (54 operations per 3×3 matrix multiplication).   
+  
+🔗[Benchmark source code](https://github.com/reecewayt/llm-assisted-design-portfolio/blob/main/scripts/cpu_matrix_multiplication_benchmarks.py)
 
+**Benchmark Methodology**: 
+This Python script tests six different implementation approaches, each representing different levels of optimization commonly found in software:
+
+- Pure Python (nested loops) - Basic triple-nested loop implementation representing unoptimized algorithmic approaches
+- Unrolled Python - Manually unrolled loops eliminating loop overhead for small fixed-size matrices
+- NumPy @ operator (float32) - Modern Python matrix multiplication using 32-bit floating point
+- NumPy @ operator (int8) - Same operator but with 8-bit integers matching hardware data types
+- NumPy dot function (float32) - Traditional NumPy dot product implementation
+- NumPy with pre-allocated output - Optimized version eliminating memory allocation overhead during computation
+
+Each benchmark separates data access time from pure computation time to isolate the computational performance from memory overhead. The script disables NumPy multithreading to ensure a fair single-core CPU comparison against the hardware design. Tests run on a 14-core M4 Pro (Apple Silicon) with 24GB RAM.
+### Software Performance Results
+The benchmark results demonstrate a clear performance hierarchy, with the best software implementation achieving 205.2 MOPS in pure compute performance:
+
+Method | Total MOPS (including data access) | Compute MOPS | vs Hardware Ratio
+-- | -- | -- | --
+Pure Python | 24.3 | 24.7 | 0.038x
+Unrolled Python | 49.4 | 51.0 | 0.079x
+NumPy @ (float32) | 117.3 | 126.5 | 0.195x
+NumPy @ (int8) | 130.6 | 141.1 | 0.218x
+NumPy dot (float32) | 162.6 | 180.8 | 0.279x
+NumPy pre-allocated | 181.2 | 205.2 | 0.317x
+
+> Note: Manual loop unrolling provides a 2× improvement over basic Python loops, while leveraging optimized libraries (NumPy) yields an additional 4× improvement, demonstrating the value of both algorithmic and implementation optimization.
+
+### Hardware vs Software Comparison
+The integer processing array achieves 648 MOPS, representing a 3.2× speedup over the best software implementation (NumPy pre-allocated at 205.2 MOPS). ⭐<u>This demonstrates that the hardware design successfully meets its performance objectives</u>. 
+
+> Note: The theoretical throughput of 648 Mega OPs would be highly dependent on optimized data paths and dedicated on-chip storage for the final design. During my short 10 weeks, I didn't have time to design the entire chiplet, so these number are preliminary results, provided as proof of concept. 
 
