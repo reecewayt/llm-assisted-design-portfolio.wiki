@@ -30,6 +30,9 @@ To address this challenge, I developed an architecture for matrix operations:
 - **Term**: Spring 2025
 > **Course Description (From Syllabus)**: "Hardware (HW) is the foundation upon which artificial intelligence (AI) and machine learning (ML) systems are built. It provides the necessary computational power, efficiency, and flexibility to drive innovation in these emerging fields. By using HW/SW co-design, students will learn how to use, design, simulate, optimize, and evaluate specialized HW, such as GPUs, TPUs, FPGAs, and neuromorphic chips, for modern AI/ML algorithms. The intersection of HW and AI/ML is a rapidly growing field with significant career opportunities for computer engineers."
 
+## Getting Started
+If you are interested in learning more about the GEMM Unit I've developed start [here](https://github.com/reecewayt/cnn-accelerator). 
+
 ## Current Projects
 A list of all projects done during this 10 week course: 
 - [[SpikingNeuronArray]] - Implementation of a spiking neuron array in SystemVerilog, this coding challenge was inspired from "[Designing Silicon Brains using LLM: Leveraging ChatGPT for Automated Description of a Spiking Neuron Array](https://arxiv.org/abs/2402.10920)".
