@@ -1,5 +1,5 @@
 # GEMM Units
-This page describes my project goals and reports on the results achieved through hardware synthesis. Physical hardware was not manufactured, so these are preliminary baseline measurements to conclude if my design has the "possibility" to be a software implementations. For comparability, I wrote a Python script to perform similar operations to my hardware design. 
+This page describes my project goals and reports on the results achieved through hardware synthesis. Physical hardware was not manufactured, so these are baseline measurements to conclude if my design has the "possibility" to beat software implementations. Hence, these results are provided as proof of concept, rather then a full implementation. For comparability, I wrote a Python script to perform similar operations to my hardware design. All hardware metrics came from OpenLane2 Synthesis final report metrics. 
 
 > **Project description:**
 This project is part of a coding challenge to create an accelerator for some AI/ML workload or algorithm. What I designed are two prototypes for a parallel processing array. One for 8-bit floating point, and one for 8-bit integer operations. At this [link](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki/E4M3Background) is a description of the floating-point format I used. The workload I set to accelerate here is CNNs, but this project focuses solely on the processing array with the assumption that an img2column transformation is applied to an input feature map. 
@@ -61,3 +61,16 @@ The integer processing array achieves 648 MOPS, representing a 3.2× speedup ove
 
 > Note: The theoretical throughput of 648 Mega OPs would be highly dependent on optimized data paths and dedicated on-chip storage for the final design. During my short 10 weeks, I didn't have time to design the entire chiplet, so these number are preliminary results, provided as proof of concept. 
 
+## Future Work
+Based on your project wiki and the attached SPOTS paper, here's a future work section for your CNN accelerator:
+
+## Future Work
+
+The current GEMM processing array represents the computational core of a full CNN accelerator system, but several critical components must be developed to create a complete device. **Data Path Architecture**: A complete implementation would require an integrated memory hierarchy with dedicated on-chip SRAM for weight storage (similar to SPOTS's 1MB filter SRAM) and feature map buffering. The system should include a hardware-based Im2Col transformation unit that streams input feature maps and generates patches on-the-fly, eliminating the redundant memory accesses inherent in software-based approaches. 
+
+**Host Interface and Communication**: The accelerator would interface with the host system through a PCIe connection, receiving preprocessed CNN model weights during initialization and streaming image/feature map data during inference. The device should implement local weight sorting and possibly compression for sparse data. A dedicated DMA controller would manage data transfers, while an on-chip control processor would coordinate layer-by-layer execution, handle different CNN topologies, and manage the dynamic reconfiguration of processing elements for varying layer dimensions.
+
+> The design approach for this future work draws significant inspiration from the SPOTS accelerator architecture presented in "An Accelerator for Sparse Convolutional Neural Networks Leveraging Systolic General Matrix-matrix Multiplication" by Soltaniyeh et al., particularly their integrated Im2Col and GEMM pipeline design and sparse data handling techniques.
+
+
+ 
