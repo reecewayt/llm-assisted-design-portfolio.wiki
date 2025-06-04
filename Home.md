@@ -6,7 +6,6 @@ Welcome to my documentation wiki for exploring LLM-assisted hardware design. Thi
 
 ### 🎯Core Project: Parallel Matrix Processing Array
 My design process began with identifying performance bottlenecks in CNN workloads through benchmarking of the AlexNet architecture. As expected, matrix multiplication operations emerged as the primary computational constraint. This led to my core design goal: accelerate matrix operations in hardware to outperform software-based implementations.
- [TODO: Add performance comparison - e.g., "achieving 15x speedup over NumPy baseline"].
 
 To address this challenge, I developed an architecture for matrix operations: 
 > **Parallel Matrix Processing Array**: A broadcast-based architecture where input vectors are distributed simultaneously to all processing elements. Each PE independently computes one element of the result matrix using dedicated MAC units. This design prioritizes simplicity and predictable timing over the data reuse advantages of systolic arrays.
@@ -21,9 +20,9 @@ To address this challenge, I developed an architecture for matrix operations:
 ✅ Two synthesized implementations: 8-bit E4M3 floating-point (2×2) and 8-bit integer (3×3)  
 ✅ Complete ASIC flow from RTL to GDSII using OpenLane 2 (for both designs)  
 ✅ Custom testing framework with assertion-based verification and waveform generation  
-✅ Performance validation against software baselines  
+⭐ Performed validation against software baselines, achieving a 3.2x speedup over software.  
 
-🔗[View full implementation details -->](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki/GEMMUnitProject). 
+🔗[View summary of results here -->](https://github.com/reecewayt/llm-assisted-design-portfolio/wiki/GEMMUnitProject). 
 
 ## Course Context
 - **Course**: ECE 510: Hardware for AI/ML
