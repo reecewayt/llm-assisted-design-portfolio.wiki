@@ -16,7 +16,31 @@ To address this challenge, I developed an architecture for matrix operations:
          alt="Description">
 </p>
 
-#### Key Achievements: 
+### Key Design Decisions
+#### Precision Selection: 8-bit Arithmetic
+I chose 8-bit precision based on industry trends toward lower numerical precision for deep learning inference. As demonstrated by Rodriguez et al. in their Intel white paper on "Lower Numerical Precision Deep Learning Inference and Training"¹, researchers have shown that 16-bit multipliers for training and 8-bit multipliers for inference achieve minimal to no loss in accuracy while providing significant benefits such as:
+- Improved memory bandwidth utilization - Reduces bandwidth bottlenecks that limit performance
+- Better cache efficiency - More data fits in limited cache resources
+- Hardware efficiency gains - Smaller multipliers require less silicon area and power
+
+This trend toward 8-bit inference has become standard across the industry, making it the natural choice for my accelerator design.
+#### Architecture Selection: Integer vs. Floating-Point:
+I initially explored both floating-point and integer implementations to understand the performance trade-offs:  
+
+Floating-Point (E4M3) Results:
+- 2×2 matrix array: Achieved 104 MFLOPS
+- Performance: Actually slower than software implementation
+- Conclusion: Too much overhead for small matrix operations
+
+Integer Implementation Results:
+
+- 3×3 matrix array: Achieved 648 Million Operations Per Second (MOPS)
+- Performance: 3.2x speedup over optimized software baseline
+- Inspiration: Follows Google's TPU architecture philosophy of using 8-bit integer multipliers for high throughput (TPU achieves ~92 TeraOPS)
+
+The integer approach proved superior for this application scale, demonstrating that simpler arithmetic can achieve better performance for inference workloads.
+
+### Key Achievements: 
 ✅ Two synthesized implementations: 8-bit E4M3 floating-point (2×2) and 8-bit integer (3×3)  
 ✅ Complete ASIC flow from RTL to GDSII using OpenLane 2 (for both designs)  
 ✅ Custom testing framework with assertion-based verification and waveform generation  
@@ -43,3 +67,7 @@ A list of all projects done during this 10 week course:
 ## Development Methodology
 - [[Development-Process]] - Overview of my design and implementation workflow
 - [[LLM-Assistance-Methodology]] - How I leverage LLMs in the hardware design process
+
+## References
+[1] Rodriguez, A., Segal, E., Meiri, E., Fomenko, E., Kim, Y. J., Shen, H., & Ziv, B. (2018). Lower Numerical Precision Deep Learning Inference and Training. Intel Corporation White Paper.  
+[2] Jouppi, N. P., Young, C., Patil, N., Patterson, D., Agrawal, G., Bajwa, R., ... & Yoon, D. H. (2017). In-datacenter performance analysis of a tensor processing unit. Proceedings of the 44th Annual International Symposium on Computer Architecture, 1-12.
